@@ -18,7 +18,7 @@ public class StudentController {
         this.studentService=studentService;
     }
 
-    @PostMapping("/creat")
+    @PostMapping("/create")
     public ResponseEntity<Student>createStudent(@RequestBody Student student){
 
         Student createdStudent =studentService.createStudent(student);
@@ -31,7 +31,7 @@ public class StudentController {
     }
 
     @GetMapping("/get/{id}")
-    public ResponseEntity<Student> getStudent(@RequestParam Long id){
+    public ResponseEntity<Student> getStudent(@PathVariable Long id){
 
         Student studentResp=studentService.getStudent(id);
 
@@ -52,7 +52,7 @@ public class StudentController {
     }
 
     @PutMapping("/Update/{id}")
-    public ResponseEntity<Student> UpdateStudent(@RequestParam Long id,@RequestBody Student studentReq){
+    public ResponseEntity<Student> UpdateStudent(@PathVariable Long id,@RequestBody Student studentReq){
         Student studentResp=studentService.UpdateStudent(id,studentReq);
 
         if(studentResp == null){
@@ -62,8 +62,8 @@ public class StudentController {
         return ResponseEntity.ok(studentResp);
     }
 
-    @DeleteMapping("/delete")
-    public ResponseEntity<String> deleteStudent(@RequestParam Long id){
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteStudent(@PathVariable Long id){
         Boolean isDeleted = studentService.deleteStudent(id);
 
         if(!isDeleted){
