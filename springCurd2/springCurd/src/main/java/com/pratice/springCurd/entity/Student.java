@@ -6,15 +6,24 @@ import jakarta.persistence.Id;
 @Entity
 
 public class Student {
+
     @Id
     private Long id;
     private String name;
     private int age;
+    private String email;
+
     private String subject;
-    private String Email;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getName() {
-
         return name;
     }
 
@@ -22,52 +31,29 @@ public class Student {
         this.name = name;
     }
 
-    public String getEmail(String Email) {
-        return this.Email;
-    }
-
-    public void setEmail(String Email) {
-        this.Email = Email;
-    }
-
-    public Long getId(Long id) {
-        return this.id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public int getAge(int age) {
-        return this.age;
+    public int getAge() {
+        return age;
     }
 
     public void setAge(int age) {
         this.age = age;
     }
 
-    public String getSubject(String subject) {
-        return this.subject;
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+
+
+    public String getSubject() {
+        return subject;
     }
 
     public void setSubject(String subject) {
         this.subject = subject;
-    }
-
-    public String getEmail() {
-        return null;
-    }
-
-
-    public String getSubject() {
-        return null;
-    }
-
-    public Long getId() {
-        return null;
-    }
-
-    public int getAge() {
-        return 0;
     }
 }
